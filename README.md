@@ -19,7 +19,7 @@ Use an RS-232 serial adapter, not a passive DB9-to-gameport wiring adapter. The 
 
 ## Build and test on macOS
 
-Requires Xcode Command Line Tools with Swift 5.9 or later and macOS 13 or later.
+Requires macOS 13 or later and Swift 5.9 or later. Building the app requires Xcode Command Line Tools; running `swift test` requires the full Xcode app because XCTest is not included with the standalone Command Line Tools.
 
 ```sh
 swift test

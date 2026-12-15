@@ -79,59 +79,45 @@ private struct TestPanel: View {
 
     var body: some View {
         HStack(spacing: 18) {
-            VStack(spacing: 8) {
-                Text("Joystick").font(.headline)
-                GeometryReader { geometry in
-                    let size = min(geometry.size.width, geometry.size.height)
-                    ZStack {
-                        Circle().fill(Color(nsColor: .controlBackgroundColor))
-                        Circle().stroke(.secondary.opacity(0.5), lineWidth: 1)
-                        Path { path in
-                            path.move(to: CGPoint(x: size / 2, y: 0))
-                            path.addLine(to: CGPoint(x: size / 2, y: size))
-                            path.move(to: CGPoint(x: 0, y: size / 2))
-                            path.addLine(to: CGPoint(x: size, y: size / 2))
-                        }
-                        .stroke(.secondary.opacity(0.35), lineWidth: 1)
-                        Circle()
-                            .fill(.accentColor)
-                            .frame(width: 14, height: 14)
-                            .position(
-                                x: size / 2 + CGFloat(state.x) / 64 * (size * 0.4),
-                                y: size / 2 - CGFloat(state.y) / 64 * (size * 0.4)
-                            )
-                    }
-                    .frame(width: size, height: size)
-                }
-                .frame(width: 112, height: 112)
-            }
-
-            VStack(alignment: .leading, spacing: 8) {
-                Text("Controls").font(.headline)
-                HStack(spacing: 6) {
-                    ForEach(0..<4) { index in
-                        Text("B\(index + 1)")
-                            .font(.caption2.weight(.bold))
-                            .frame(width: 30, height: 26)
-                            .background(state.buttons & (1 << index) != 0 ? Color.green : Color.gray.opacity(0.25))
-                            .clipShape(RoundedRectangle(cornerRadius: 5))
-                    }
-                }
-                Text("Hat: \(hatName)")
-                    .font(.caption.monospaced())
-                Text("Spinner: \(state.spinnerDelta > 0 ? "+" : "")\(state.spinnerDelta)")
-                    .font(.caption.monospaced())
-                VStack(alignment: .leading, spacing: 3) {
-                    Text("Throttle")
-                        .font(.caption2)
-                    ProgressView(value: Double(state.throttle + 112), total: 224)
-                        .frame(width: 120)
-                }
-                .padding(.top, 2)
-            }
+            JoystickIndicator(state: state)
+            ControlReadout(state: state)
             Spacer(minLength: 0)
         }
         .padding(10)
+    }
+}
+
+private struct ControlReadout: View {
+    let state: WingmanState
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Controls").font(.headline)
+            HStack(spacing: 6) {
+                ForEach(0..<4) { index in
+                    Text("B\(index + 1)")
+                        .font(.caption2.weight(.bold))
+                        .frame(width: 30, height: 26)
+                        .background(buttonColor(for: index))
+                        .clipShape(RoundedRectangle(cornerRadius: 5))
+                }
+            }
+            Text("Hat: \(hatName)")
+                .font(.caption.monospaced())
+            Text("Spinner: \(state.spinnerDelta > 0 ? "+" : "")\(state.spinnerDelta)")
+                .font(.caption.monospaced())
+            VStack(alignment: .leading, spacing: 3) {
+                Text("Throttle")
+                    .font(.caption2)
+                ProgressView(value: Double(state.throttle + 112), total: 224)
+                    .frame(width: 120)
+            }
+            .padding(.top, 2)
+        }
+    }
+
+    private func buttonColor(for index: Int) -> Color {
+        state.buttons & (1 << index) != 0 ? .green : .gray.opacity(0.25)
     }
 
     private var hatName: String {
@@ -145,6 +131,39 @@ private struct TestPanel: View {
         case (-1, 0): return "Left"
         case (-1, -1): return "Up-left"
         default: return "Centered"
+        }
+    }
+}
+
+private struct JoystickIndicator: View {
+    let state: WingmanState
+
+    var body: some View {
+        VStack(spacing: 8) {
+            Text("Joystick").font(.headline)
+            GeometryReader { geometry in
+                let size = min(geometry.size.width, geometry.size.height)
+                ZStack {
+                    Circle().fill(Color(nsColor: .controlBackgroundColor))
+                    Circle().stroke(.secondary.opacity(0.5), lineWidth: 1)
+                    Path { path in
+                        path.move(to: CGPoint(x: size / 2, y: 0))
+                        path.addLine(to: CGPoint(x: size / 2, y: size))
+                        path.move(to: CGPoint(x: 0, y: size / 2))
+                        path.addLine(to: CGPoint(x: size, y: size / 2))
+                    }
+                    .stroke(.secondary.opacity(0.35), lineWidth: 1)
+                    Circle()
+                        .fill(.accentColor)
+                        .frame(width: 14, height: 14)
+                        .position(
+                            x: size / 2 + CGFloat(state.x) / 64 * (size * 0.4),
+                            y: size / 2 - CGFloat(state.y) / 64 * (size * 0.4)
+                        )
+                }
+                .frame(width: size, height: size)
+            }
+            .frame(width: 112, height: 112)
         }
     }
 }

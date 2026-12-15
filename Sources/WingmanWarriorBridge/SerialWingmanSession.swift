@@ -62,7 +62,7 @@ final class SerialWingmanSession {
         }
 
         do {
-            try configure(baud: B1200, characterSize: CS7, stopBits: true)
+            try configure(baud: speed_t(B1200), characterSize: tcflag_t(CS7), stopBits: true)
             _ = tcflush(descriptor, TCIFLUSH)
             for byte in Array("*S".utf8) {
                 let written = withUnsafeBytes(of: byte) { bytes in
@@ -78,7 +78,7 @@ final class SerialWingmanSession {
                     throw BridgeError.warriorHandshake
                 }
             }
-            try configure(baud: B4800, characterSize: CS8, stopBits: false)
+            try configure(baud: speed_t(B4800), characterSize: tcflag_t(CS8), stopBits: false)
         } catch {
             closePort()
             throw error
