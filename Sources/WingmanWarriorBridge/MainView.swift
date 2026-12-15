@@ -154,7 +154,7 @@ private struct JoystickIndicator: View {
                     }
                     .stroke(.secondary.opacity(0.35), lineWidth: 1)
                     Circle()
-                        .fill(.accentColor)
+                        .fill(Color.accentColor)
                         .frame(width: 14, height: 14)
                         .position(
                             x: size / 2 + CGFloat(state.x) / 64 * (size * 0.4),
