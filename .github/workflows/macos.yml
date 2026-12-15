@@ -1,0 +1,19 @@
+name: macOS build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test-and-package:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run protocol tests
+        run: swift test
+      - name: Build universal app
+        run: Scripts/package-app.sh
+      - name: Verify universal executable
+        run: |
+          lipo -archs dist/WingManWarriorBridge.app/Contents/MacOS/WingmanWarriorBridge
