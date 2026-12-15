@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "VirtualHIDShim.h"
-#include <IOKit/hid/IOHIDUserDevice.h>
+#include <IOKit/hidsystem/IOHIDUserDevice.h>
 
 WWHIDDeviceRef ww_create_virtual_hid(CFDictionaryRef properties)
 {
